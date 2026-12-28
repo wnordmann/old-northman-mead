@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import NorseSectionDivider from '../components/NorseSectionDivider';
+import { getHomeFeaturedAnnouncements, partitionAnnouncements } from '../data/announcements';
 
 const FadeInUp = ({ children, delay = 0 }) => (
   <motion.div
@@ -14,11 +15,19 @@ const FadeInUp = ({ children, delay = 0 }) => (
 );
 
 const Home = () => {
+  const { upcoming } = partitionAnnouncements();
+  const featuredAnnouncements = getHomeFeaturedAnnouncements();
+  const featuredAnnouncement = featuredAnnouncements[0] || null;
+
   return (
     <div className="flex flex-col w-full bg-[#1c1a17]">
       
       {/* 1. Hero Section */}
-      <section className="relative min-h-screen md:min-h-[110vh] w-full flex items-center justify-start bg-[#1c1a17] overflow-hidden pb-32">
+      <section
+        className={`relative min-h-screen md:min-h-[110vh] w-full flex items-center justify-start bg-[#1c1a17] overflow-hidden ${
+          featuredAnnouncement ? 'pb-16' : 'pb-32'
+        }`}
+      >
         {/* Full-width hero image background (Mead Hall Scene) */}
         <div className="absolute inset-0 z-0">
           <motion.img 
@@ -59,6 +68,116 @@ const Home = () => {
           </FadeInUp>
         </div>
       </section>
+
+      {/* 1b. Featured Upcoming Announcement (Auto-hides after event date passes) */}
+      {featuredAnnouncement && (
+        <section
+          aria-label="Upcoming Announcement"
+          className="relative w-full bg-[#1c1a17] pt-6 pb-28 sm:pt-10 sm:pb-36 px-5 sm:px-10 md:px-16 lg:px-24 border-t border-[#c69f69]/20"
+        >
+          <div className="max-w-6xl mx-auto">
+            <FadeInUp delay={0.1}>
+              <div className="bg-[#161412] border-2 border-[#c69f69]/45 rounded-2xl overflow-hidden shadow-2xl">
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                  {/* Flyer Visual */}
+                  <div className="lg:col-span-5 p-5 sm:p-8 flex justify-center bg-[#12100e]">
+                    <Link
+                      to={`/announcements/${featuredAnnouncement.id}`}
+                      className="block w-full max-w-sm group focus:outline-none"
+                      aria-label={`View ${featuredAnnouncement.title} announcement`}
+                    >
+                      <img
+                        src={`${import.meta.env.BASE_URL}${featuredAnnouncement.flyerImg}`}
+                        alt={featuredAnnouncement.flyerAlt}
+                        className="w-full h-auto rounded-xl border border-[#c69f69]/40 shadow-[0_18px_40px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </Link>
+                  </div>
+
+                  {/* Announcement Summary & CTAs */}
+                  <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 space-y-5">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-['Oswald'] text-xs sm:text-sm tracking-[0.25em] uppercase text-[#c69f69] font-semibold flex items-center gap-2">
+                        <span className="w-6 h-[2px] bg-[#c69f69] inline-block" />
+                        UPCOMING ANNOUNCEMENT
+                      </span>
+                      {featuredAnnouncement.badge && (
+                        <span className="bg-[#c69f69]/15 border border-[#c69f69]/60 text-[#c69f69] px-3 py-0.5 rounded-md font-['Oswald'] text-xs tracking-[0.18em] uppercase font-bold">
+                          {featuredAnnouncement.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
+                      <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#e6dfcc] leading-none">
+                        {featuredAnnouncement.title}
+                      </h2>
+                      <p className="mt-2 font-['Oswald'] text-lg sm:text-xl text-[#c69f69] tracking-wider uppercase">
+                        {featuredAnnouncement.displayDate}
+                      </p>
+                    </div>
+
+                    <p className="font-['Inter'] text-base sm:text-lg text-[#e6dfcc]/85 leading-relaxed">
+                      {featuredAnnouncement.summary}
+                    </p>
+
+                    {featuredAnnouncement.schedule?.length > 0 && (
+                      <div className="flex flex-wrap gap-3 pt-1">
+                        {featuredAnnouncement.schedule.map((slot) => (
+                          <div
+                            key={slot.label}
+                            className="bg-[#1c1a17] border border-[#c69f69]/30 rounded-xl px-4 py-2.5"
+                          >
+                            <p className="font-['Oswald'] text-[11px] text-[#c69f69] tracking-widest uppercase">
+                              {slot.label}
+                            </p>
+                            <p className="font-['Oswald'] text-lg text-[#e6dfcc] font-bold">
+                              {slot.time}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {featuredAnnouncement.location && (
+                      <p className="font-['Inter'] text-sm sm:text-base text-[#e6dfcc]/80">
+                        <strong className="font-['Oswald'] uppercase tracking-wider text-[#c69f69] mr-2">
+                          Location:
+                        </strong>
+                        {featuredAnnouncement.location}
+                      </p>
+                    )}
+
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      <Link
+                        to={`/announcements/${featuredAnnouncement.id}`}
+                        className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-6 py-3 rounded-xl bg-[#c69f69] text-[#1c1a17] font-['Oswald'] text-base font-bold tracking-widest uppercase hover:bg-[#e6dfcc] transition-colors shadow-lg"
+                      >
+                        <span>View Announcement &amp; Flyer</span>
+                        <span className="text-xl">&rarr;</span>
+                      </Link>
+                      <Link
+                        to="/announcements"
+                        className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#c69f69]/60 text-[#e6dfcc] font-['Oswald'] text-sm font-bold tracking-widest uppercase hover:border-[#c69f69] hover:text-[#c69f69] transition-colors"
+                      >
+                        <span>All Announcements &rarr;</span>
+                      </Link>
+                    </div>
+
+                    {upcoming.length > 1 && (
+                      <p className="font-['Oswald'] text-xs tracking-widest uppercase text-[#c69f69]">
+                        <Link to="/announcements" className="hover:text-[#e6dfcc] transition-colors">
+                          + {upcoming.length - 1} more upcoming gathering{upcoming.length - 1 > 1 ? 's' : ''} &rarr;
+                        </Link>
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </FadeInUp>
+          </div>
+        </section>
+      )}
 
       {/* Creative Organic Norse Divider Seal */}
       <NorseSectionDivider />
@@ -163,7 +282,7 @@ const Home = () => {
              <p className="font-['Inter'] text-lg md:text-xl text-[#1c1a17] mb-8 font-bold uppercase tracking-widest">
                Together they form the<br/>Mead Hall Collection.
              </p>
-             <Link to="/profile/odrerir" className="text-[#1c1a17] text-xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors flex items-center gap-4">
+             <Link to="/profiles" className="text-[#1c1a17] text-xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors flex items-center gap-4">
                Explore the Collection <span className="text-3xl">&rarr;</span>
              </Link>
            </FadeInUp>
@@ -183,7 +302,7 @@ const Home = () => {
              </p>
            </FadeInUp>
            <FadeInUp delay={0.5}>
-             <Link to="#" className="inline-flex items-center gap-4 text-[#e6dfcc] text-xl md:text-2xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors">
+             <Link to="/announcements" className="inline-flex items-center gap-4 text-[#e6dfcc] text-xl md:text-2xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors">
                Join us at the Hall <span className="text-4xl">&rarr;</span>
              </Link>
            </FadeInUp>

@@ -94,8 +94,8 @@ The deployment workflow is designed to be simple enough to hand off to a **non-t
 ### Principles for Handoff Readiness
 - **Zero-Server Static Hosting**: Output is a pure static `dist/` folder deployable to GitHub Pages, Cloudflare Pages, Netlify, or Vercel.
 - **One-Step or Push-to-Deploy**:
-  - Current manual deploy: `npm run deploy` (runs `npm run build` via `predeploy`, then publishes `dist/` via `gh-pages`).
-  - Recommended handoff path: Automate builds via **GitHub Actions** (or Git-connected static hosting) so merging/pushing to `main` automatically builds and publishes the live site with no local CLI needed.
+  - Primary automated deploy: **GitHub Actions** (`.github/workflows/deploy.yml`) automatically runs `npm ci`, `npm run lint`, `npm run build`, and deploys `dist/` to GitHub Pages on every push/merge to `main` (plus manual `workflow_dispatch` trigger) using least-privilege OIDC/Pages permissions with no custom secrets.
+  - Fallback manual deploy: `npm run deploy` (runs `npm run build` via `predeploy`, then publishes `dist/` via `gh-pages`).
 - **Plain-English Documentation**: Whenever a new content section (like Upcoming Events) or deployment step is added, keep step-by-step plain-English update instructions in `README.md` (how to edit an event, swap an image, and publish).
 - **Predictable Re-Deploys**: Every page addition or content change goes through a standard build + redeploy cycle so the live site always matches what is committed in git.
 

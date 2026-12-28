@@ -12,11 +12,21 @@ dist
 dist-ssr
 *.local
 
+# Environment & secret files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+*:Zone.Identifier
 *.suo
 *.ntvs*
 *.njsproj

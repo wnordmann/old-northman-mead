@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Sidebar from './Sidebar';
 
 const Layout = ({ children }) => {
@@ -20,7 +21,7 @@ const Layout = ({ children }) => {
       <Sidebar isOpen={isSidebarOpen} closeSidebar={closeSidebar} />
 
       {/* Main Content Area */}
-      <div className="w-full min-w-0 relative lg:ml-64">
+      <div className="w-full min-w-0 relative lg:ml-64 flex flex-col min-h-screen">
         {/* Mobile / Tablet Menu Toggle on the Left (hidden when drawer is open or on desktop) */}
         {!isSidebarOpen && (
           <button
@@ -39,16 +40,31 @@ const Layout = ({ children }) => {
           </button>
         )}
 
-        <main className="w-full">
-          {children}
-        </main>
+        <main className="w-full flex-1">{children}</main>
 
         {/* Footer Area */}
-        <footer className="h-16 border-t border-[#c69f69]/30 flex items-center justify-between px-6 sm:px-12 text-[#1c1a17] text-sm font-['Oswald'] bg-[#d8cfaa]">
-          <div className="flex items-center space-x-8 sm:space-x-12 mx-auto max-w-7xl w-full justify-end">
-            <a href="#" className="hover:text-[#916d3b] transition-colors">CONTACT</a>
-            <a href="#" className="hover:text-[#916d3b] transition-colors">PRIVACY</a>
-            <a href="#" className="hover:text-[#916d3b] transition-colors">TERMS</a>
+        <footer className="border-t border-[#1c1a17]/20 bg-[#d8cfaa] text-[#1c1a17] py-6 px-5 sm:px-10 font-['Oswald']">
+          <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-xs tracking-[0.2em] uppercase text-[#2c2a27]/80 text-center sm:text-left">
+              &copy; Old Northmen&apos;s Meadery &bull; St. Louis, Missouri
+            </p>
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm tracking-widest uppercase"
+            >
+              <Link to="/" className="py-1 hover:text-[#8c6735] transition-colors">
+                The Hall
+              </Link>
+              <Link to="/profiles" className="py-1 hover:text-[#8c6735] transition-colors">
+                Five Profiles
+              </Link>
+              <Link to="/craft" className="py-1 hover:text-[#8c6735] transition-colors">
+                The Craft
+              </Link>
+              <Link to="/announcements" className="py-1 hover:text-[#8c6735] transition-colors">
+                Announcements
+              </Link>
+            </nav>
           </div>
         </footer>
       </div>

@@ -5,14 +5,21 @@ import { getHomeFeaturedAnnouncements, partitionAnnouncements } from '../data/an
 
 const FadeInUp = ({ children, delay = 0 }) => (
   <motion.div
-    initial={{ opacity: 0, y: 50 }}
+    initial={{ opacity: 0, y: 28 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: false, margin: "-100px" }}
-    transition={{ duration: 0.8, delay, ease: "easeOut" }}
+    viewport={{ once: true, margin: '-40px' }}
+    transition={{ duration: 0.65, delay, ease: 'easeOut' }}
   >
     {children}
   </motion.div>
 );
+
+const credoPillars = [
+  { title: 'Rooted in Heritage', detail: 'Honoring Nordic tradition in every batch.' },
+  { title: 'Forged Through Necessity', detail: 'Pure craft with no shortcuts or fillers.' },
+  { title: 'Shared in Fellowship', detail: 'Brewed to bring friends and family together.' },
+  { title: 'Guided by Honor', detail: 'Unwavering devotion to quality and truth.' },
+];
 
 const Home = () => {
   const { upcoming } = partitionAnnouncements();
@@ -21,159 +28,138 @@ const Home = () => {
 
   return (
     <div className="flex flex-col w-full bg-[#1c1a17]">
-      
       {/* 1. Hero Section */}
       <section
-        className={`relative min-h-screen md:min-h-[110vh] w-full flex items-center justify-start bg-[#1c1a17] overflow-hidden ${
-          featuredAnnouncement ? 'pb-16' : 'pb-32'
+        className={`relative min-h-[85vh] lg:min-h-[92vh] w-full flex items-center bg-[#1c1a17] overflow-hidden pt-24 lg:pt-16 ${
+          featuredAnnouncement ? 'pb-14 sm:pb-20' : 'pb-28 sm:pb-36'
         }`}
       >
-        {/* Full-width hero image background (Mead Hall Scene) */}
+        {/* Full-bleed woodcut Mead Hall Hero */}
         <div className="absolute inset-0 z-0">
-          <motion.img 
-            initial={{ scale: 1.05 }}
+          <motion.img
+            initial={{ scale: 1.04 }}
             animate={{ scale: 1 }}
-            transition={{ duration: 2.5, ease: "easeOut" }}
-            src={`${import.meta.env.BASE_URL}assets/home_hero.png`}
-            alt="Hero Mead Hall Background" 
-            className="w-full h-[75vh] md:h-[80vh] object-cover object-top opacity-90" 
+            transition={{ duration: 1.8, ease: 'easeOut' }}
+            src={`${import.meta.env.BASE_URL}assets/home_hero.jpg`}
+            alt="Ancient timber Nordic Mead Hall along a misty fjord shore"
+            className="w-full h-full object-cover object-[72%_center] md:object-center opacity-90"
           />
-          
-
-          {/* Dual opacity gradient overlays for contrast & legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1c1a17] via-[#1c1a17]/80 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-[#1c1a17]/60 pointer-events-none" />
+          {/* Smooth left + top + bottom atmospheric gradients for crisp text contrast */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1c1a17] via-[#1c1a17]/80 to-[#1c1a17]/20 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1c1a17] via-transparent to-[#1c1a17]/50 pointer-events-none" />
         </div>
 
-        {/* Text Content Overlay */}
-        <div className="relative z-10 p-8 md:p-24 max-w-5xl">
-          <FadeInUp delay={0.2}>
-            <h3 className="text-[#c69f69] tracking-[0.3em] text-lg md:text-xl font-bold mb-4 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] flex items-center gap-3">
-              <span className="w-8 h-[2px] bg-[#c69f69] inline-block"></span>
-              WELCOME TO THE HALL
-            </h3>
-          </FadeInUp>
-          <FadeInUp delay={0.4}>
-            <h1 className="text-6xl sm:text-7xl md:text-9xl font-extrabold text-[#e6dfcc] leading-none mb-8 tracking-tighter drop-shadow-[0_10px_25px_rgba(0,0,0,0.95)]">
-              OLD NORTHMEN'S<br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e6dfcc] via-[#c69f69] to-[#e6dfcc]">
-                MEAD
-              </span>
-            </h1>
-          </FadeInUp>
-          <FadeInUp delay={0.6}>
-            <p className="text-xl md:text-3xl font-['Inter'] font-semibold text-[#c69f69] uppercase tracking-wider drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] max-w-2xl border-l-4 border-[#c69f69] pl-6 py-2 bg-black/30 backdrop-blur-sm rounded-r-lg">
-              Rooted in Heritage.<br/>Forged through necessity.
-            </p>
-          </FadeInUp>
+        {/* Hero Copy */}
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 md:px-14 lg:px-20">
+          <div className="max-w-3xl">
+            <FadeInUp delay={0.1}>
+              <p className="font-['Oswald'] text-[#c69f69] tracking-[0.28em] text-xs sm:text-sm md:text-base font-bold mb-4 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] flex items-center gap-3">
+                <span className="w-8 h-[2px] bg-[#c69f69] inline-block" />
+                WELCOME TO THE HALL
+              </p>
+            </FadeInUp>
+
+            <FadeInUp delay={0.2}>
+              <h1 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-extrabold text-[#e6dfcc] leading-[0.95] mb-6 tracking-tight drop-shadow-[0_10px_25px_rgba(0,0,0,0.95)]">
+                OLD NORTHMEN&apos;S
+                <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e6dfcc] via-[#c69f69] to-[#e6dfcc]">
+                  MEAD
+                </span>
+              </h1>
+            </FadeInUp>
+
+            <FadeInUp delay={0.3}>
+              <p className="text-base sm:text-xl md:text-2xl font-['Inter'] font-semibold text-[#e6dfcc] uppercase tracking-wider drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] max-w-xl border-l-4 border-[#c69f69] pl-5 py-2.5 bg-[#161412]/55 backdrop-blur-sm rounded-r-xl">
+                Rooted in Heritage.
+                <br />
+                Forged through necessity.
+              </p>
+            </FadeInUp>
+
+            <FadeInUp delay={0.4}>
+              <div className="mt-8 flex flex-wrap gap-3 font-['Oswald'] uppercase tracking-widest">
+                <Link
+                  to="/profiles"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-6 py-3 rounded-xl bg-[#c69f69] text-[#1c1a17] text-sm sm:text-base font-bold hover:bg-[#e6dfcc] transition-colors shadow-2xl"
+                >
+                  <span>Explore the Five Profiles</span>
+                  <span className="text-lg">&rarr;</span>
+                </Link>
+                <Link
+                  to="/craft"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#161412]/80 border border-[#c69f69]/60 text-[#e6dfcc] text-sm sm:text-base font-bold hover:border-[#c69f69] hover:text-[#c69f69] transition-colors backdrop-blur-sm"
+                >
+                  <span>Discover The Craft</span>
+                </Link>
+              </div>
+            </FadeInUp>
+          </div>
         </div>
       </section>
 
-      {/* 1b. Featured Upcoming Announcement (Auto-hides after event date passes) */}
+      {/* 1b. Upcoming Event Teaser (Auto-shows within 30 days & auto-hides after event date) */}
       {featuredAnnouncement && (
         <section
-          aria-label="Upcoming Announcement"
-          className="relative w-full bg-[#1c1a17] pt-6 pb-28 sm:pt-10 sm:pb-36 px-5 sm:px-10 md:px-16 lg:px-24 border-t border-[#c69f69]/20"
+          aria-label="Upcoming Announcement Teaser"
+          className="relative w-full bg-[#1c1a17] pt-6 pb-24 sm:pt-8 sm:pb-32 px-5 sm:px-10 md:px-14 lg:px-20 border-t border-[#c69f69]/20"
         >
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <FadeInUp delay={0.1}>
-              <div className="bg-[#161412] border-2 border-[#c69f69]/45 rounded-2xl overflow-hidden shadow-2xl">
-                <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-                  {/* Flyer Visual */}
-                  <div className="lg:col-span-5 p-5 sm:p-8 flex justify-center bg-[#12100e]">
-                    <Link
-                      to={`/announcements/${featuredAnnouncement.id}`}
-                      className="block w-full max-w-sm group focus:outline-none"
-                      aria-label={`View ${featuredAnnouncement.title} announcement`}
-                    >
+              <Link
+                to={`/announcements/${featuredAnnouncement.id}`}
+                className="group block bg-[#161412] border border-[#c69f69]/45 hover:border-[#c69f69] rounded-2xl p-4 sm:p-6 shadow-2xl transition-all"
+              >
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                  <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                    {/* Compact Flyer Teaser Thumbnail */}
+                    {featuredAnnouncement.flyerImg && (
                       <img
                         src={`${import.meta.env.BASE_URL}${featuredAnnouncement.flyerImg}`}
-                        alt={featuredAnnouncement.flyerAlt}
-                        className="w-full h-auto rounded-xl border border-[#c69f69]/40 shadow-[0_18px_40px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.02]"
+                        alt={featuredAnnouncement.title}
+                        className="w-20 sm:w-24 h-26 sm:h-30 object-cover rounded-lg border border-[#c69f69]/40 shadow-lg shrink-0 transition-transform duration-300 group-hover:scale-105"
                       />
-                    </Link>
-                  </div>
+                    )}
 
-                  {/* Announcement Summary & CTAs */}
-                  <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 space-y-5">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-['Oswald'] text-xs sm:text-sm tracking-[0.25em] uppercase text-[#c69f69] font-semibold flex items-center gap-2">
-                        <span className="w-6 h-[2px] bg-[#c69f69] inline-block" />
-                        UPCOMING ANNOUNCEMENT
-                      </span>
-                      {featuredAnnouncement.badge && (
-                        <span className="bg-[#c69f69]/15 border border-[#c69f69]/60 text-[#c69f69] px-3 py-0.5 rounded-md font-['Oswald'] text-xs tracking-[0.18em] uppercase font-bold">
-                          {featuredAnnouncement.badge}
+                    {/* Minimal Teaser Copy */}
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-['Oswald'] text-[11px] sm:text-xs tracking-[0.22em] uppercase text-[#c69f69] font-semibold">
+                          UPCOMING AT THE HALL
                         </span>
-                      )}
-                    </div>
+                        {featuredAnnouncement.badge && (
+                          <span className="bg-[#c69f69]/15 border border-[#c69f69]/55 text-[#c69f69] px-2.5 py-0.5 rounded font-['Oswald'] text-[10px] tracking-[0.18em] uppercase font-bold">
+                            {featuredAnnouncement.badge}
+                          </span>
+                        )}
+                      </div>
 
-                    <div>
-                      <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#e6dfcc] leading-none">
+                      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#e6dfcc] leading-tight group-hover:text-[#c69f69] transition-colors">
                         {featuredAnnouncement.title}
                       </h2>
-                      <p className="mt-2 font-['Oswald'] text-lg sm:text-xl text-[#c69f69] tracking-wider uppercase">
+
+                      <p className="font-['Oswald'] text-sm sm:text-base text-[#d8cfaa] tracking-wider uppercase">
                         {featuredAnnouncement.displayDate}
                       </p>
                     </div>
-
-                    <p className="font-['Inter'] text-base sm:text-lg text-[#e6dfcc]/85 leading-relaxed">
-                      {featuredAnnouncement.summary}
-                    </p>
-
-                    {featuredAnnouncement.schedule?.length > 0 && (
-                      <div className="flex flex-wrap gap-3 pt-1">
-                        {featuredAnnouncement.schedule.map((slot) => (
-                          <div
-                            key={slot.label}
-                            className="bg-[#1c1a17] border border-[#c69f69]/30 rounded-xl px-4 py-2.5"
-                          >
-                            <p className="font-['Oswald'] text-[11px] text-[#c69f69] tracking-widest uppercase">
-                              {slot.label}
-                            </p>
-                            <p className="font-['Oswald'] text-lg text-[#e6dfcc] font-bold">
-                              {slot.time}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {featuredAnnouncement.location && (
-                      <p className="font-['Inter'] text-sm sm:text-base text-[#e6dfcc]/80">
-                        <strong className="font-['Oswald'] uppercase tracking-wider text-[#c69f69] mr-2">
-                          Location:
-                        </strong>
-                        {featuredAnnouncement.location}
-                      </p>
-                    )}
-
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
-                      <Link
-                        to={`/announcements/${featuredAnnouncement.id}`}
-                        className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-6 py-3 rounded-xl bg-[#c69f69] text-[#1c1a17] font-['Oswald'] text-base font-bold tracking-widest uppercase hover:bg-[#e6dfcc] transition-colors shadow-lg"
-                      >
-                        <span>View Announcement &amp; Flyer</span>
-                        <span className="text-xl">&rarr;</span>
-                      </Link>
-                      <Link
-                        to="/announcements"
-                        className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#c69f69]/60 text-[#e6dfcc] font-['Oswald'] text-sm font-bold tracking-widest uppercase hover:border-[#c69f69] hover:text-[#c69f69] transition-colors"
-                      >
-                        <span>All Announcements &rarr;</span>
-                      </Link>
-                    </div>
-
-                    {upcoming.length > 1 && (
-                      <p className="font-['Oswald'] text-xs tracking-widest uppercase text-[#c69f69]">
-                        <Link to="/announcements" className="hover:text-[#e6dfcc] transition-colors">
-                          + {upcoming.length - 1} more upcoming gathering{upcoming.length - 1 > 1 ? 's' : ''} &rarr;
-                        </Link>
-                      </p>
-                    )}
                   </div>
+
+                  {/* Single Clear CTA to Full Details */}
+                  <span className="w-full sm:w-auto shrink-0 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#c69f69] text-[#1c1a17] font-['Oswald'] text-sm font-bold tracking-widest uppercase group-hover:bg-[#e6dfcc] transition-colors shadow-lg">
+                    <span>Full Details &amp; Flyer</span>
+                    <span className="text-lg transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                  </span>
                 </div>
-              </div>
+              </Link>
+
+              {upcoming.length > 1 && (
+                <p className="mt-3 text-right font-['Oswald'] text-xs tracking-widest uppercase text-[#c69f69]">
+                  <Link to="/announcements" className="hover:text-[#e6dfcc] transition-colors">
+                    + {upcoming.length - 1} more upcoming gathering
+                    {upcoming.length - 1 > 1 ? 's' : ''} &rarr;
+                  </Link>
+                </p>
+              )}
             </FadeInUp>
           </div>
         </section>
@@ -183,173 +169,321 @@ const Home = () => {
       <NorseSectionDivider />
 
       {/* 2. The Craft Section */}
-      <section className="relative min-h-screen w-full flex flex-col md:flex-row items-center bg-[#e6dfcc] overflow-hidden border-b-[8px] border-[#1c1a17] py-12 md:py-0">
-        {/* 60% Width Image Container */}
-        <div className="w-full md:w-[60%] h-full min-h-[60vh] flex flex-col items-center justify-center p-8 relative">
-           <img 
-             src={`${import.meta.env.BASE_URL}assets/home_craft.png`} 
-             alt="Pouring Mead" 
-             className="max-h-[70vh] w-auto object-contain drop-shadow-2xl mb-6" 
-           />
-        </div>
-        
-        {/* 40% Width Text Content Container */}
-        <div className="w-full md:w-[40%] p-10 md:p-20 flex flex-col justify-center">
-           <FadeInUp delay={0.1}>
-             <h4 className="text-[#c69f69] tracking-widest font-semibold mb-4 text-xl">THE CRAFT</h4>
-           </FadeInUp>
-           <FadeInUp delay={0.3}>
-             <h2 className="text-5xl md:text-7xl font-bold text-[#1c1a17] mb-8 leading-none">TRADITION<br/>POURED.</h2>
-           </FadeInUp>
-           <FadeInUp delay={0.5}>
-             <p className="font-['Inter'] text-xl md:text-2xl text-[#1c1a17] font-medium leading-relaxed uppercase mb-12">
-               Mead born from<br/>nature's finest<br/>and time-honored<br/>practices.
-             </p>
-           </FadeInUp>
-           <FadeInUp delay={0.7}>
-             <Link to="/craft" className="text-[#1c1a17] text-xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors flex items-center gap-4">
-               Explore the Craft <span className="text-3xl">&rarr;</span>
-             </Link>
-           </FadeInUp>
+      <section className="relative w-full bg-[#e6dfcc] text-[#1c1a17] border-b-[6px] border-[#1c1a17] py-14 sm:py-20 lg:py-24 px-5 sm:px-10 md:px-14 lg:px-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
+          {/* Artwork */}
+          <div className="md:col-span-7">
+            <FadeInUp delay={0.05}>
+              <div className="rounded-2xl overflow-hidden border-2 border-[#1c1a17]/15 shadow-2xl bg-[#e6dfcc]">
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/home_craft.jpg`}
+                  alt="Woodcut illustration of artisan hands pouring golden amber mead into a carved wooden cup"
+                  className="w-full h-auto object-cover block"
+                />
+              </div>
+            </FadeInUp>
+          </div>
+
+          {/* Copy */}
+          <div className="md:col-span-5 flex flex-col justify-center space-y-5">
+            <FadeInUp delay={0.1}>
+              <p className="font-['Oswald'] text-[#8c6735] tracking-[0.25em] font-bold text-xs sm:text-sm uppercase">
+                THE CRAFT
+              </p>
+            </FadeInUp>
+            <FadeInUp delay={0.2}>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1c1a17] leading-[0.95]">
+                TRADITION
+                <br />
+                POURED.
+              </h2>
+            </FadeInUp>
+            <FadeInUp delay={0.3}>
+              <p className="font-['Inter'] text-base sm:text-lg lg:text-xl text-[#2c2a27] leading-relaxed">
+                Mead born from nature&apos;s finest raw honey, pure spring water, and time-honored Nordic fermentation practices — never rushed, never diluted.
+              </p>
+            </FadeInUp>
+            <FadeInUp delay={0.4}>
+              <div className="pt-2">
+                <Link
+                  to="/craft"
+                  className="min-h-[48px] inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1c1a17] text-[#e6dfcc] font-['Oswald'] text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-[#8c6735] transition-colors shadow-lg"
+                >
+                  <span>Explore the Craft</span>
+                  <span className="text-xl">&rarr;</span>
+                </Link>
+              </div>
+            </FadeInUp>
+          </div>
         </div>
       </section>
 
       {/* 3. Nature's Gift Section */}
-      <section className="relative min-h-screen w-full flex flex-col md:flex-row-reverse items-center bg-[#1c1a17] overflow-hidden border-b-[8px] border-[#c69f69]/20 py-12 md:py-0">
-        {/* 60% Width Image Container */}
-        <div className="w-full md:w-[60%] h-full min-h-[60vh] flex flex-col items-center justify-center p-8 relative">
-           <img 
-             src={`${import.meta.env.BASE_URL}assets/home_nature.png`} 
-             alt="Meadowsweet" 
-             className="max-h-[70vh] w-auto object-contain drop-shadow-2xl mb-6" 
-           />
-        </div>
-        
-        {/* 40% Width Text Content Container */}
-        <div className="w-full md:w-[40%] p-10 md:p-20 flex flex-col justify-center">
-           <FadeInUp delay={0.1}>
-             <h2 className="text-6xl md:text-8xl font-bold text-[#e6dfcc] mb-8 leading-none">NATURE'S<br/>GIFT.</h2>
-           </FadeInUp>
-           <FadeInUp delay={0.3}>
-             <p className="font-['Inter'] text-2xl text-[#c69f69] font-medium leading-relaxed uppercase mb-6">
-               Meadowsweet<br/>at our core.
-             </p>
-           </FadeInUp>
-           <FadeInUp delay={0.5}>
-             <p className="font-['Inter'] text-2xl text-[#e6dfcc] font-medium leading-relaxed uppercase mb-12">
-               Pure. Delicate.<br/>Essential.
-             </p>
-           </FadeInUp>
-           <FadeInUp delay={0.7}>
-             <Link to="/craft" className="text-[#e6dfcc] text-xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors flex items-center gap-4">
-               Our Ingredients <span className="text-3xl">&rarr;</span>
-             </Link>
-           </FadeInUp>
+      <section className="relative w-full bg-[#1c1a17] text-[#e6dfcc] border-b border-[#c69f69]/20 py-14 sm:py-20 lg:py-24 px-5 sm:px-10 md:px-14 lg:px-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
+          {/* Artwork (Right on desktop, Top on mobile) */}
+          <div className="md:col-span-7 md:order-2">
+            <FadeInUp delay={0.05}>
+              <div className="rounded-2xl overflow-hidden border border-[#c69f69]/30 shadow-2xl bg-[#161412]">
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/home_nature.jpg`}
+                  alt="Botanical woodcut illustration of wild Meadowsweet blossoms"
+                  className="w-full h-auto object-cover block"
+                />
+              </div>
+            </FadeInUp>
+          </div>
+
+          {/* Copy (Left on desktop, Below artwork on mobile) */}
+          <div className="md:col-span-5 md:order-1 flex flex-col justify-center space-y-5">
+            <FadeInUp delay={0.1}>
+              <p className="font-['Oswald'] text-[#c69f69] tracking-[0.25em] font-bold text-xs sm:text-sm uppercase">
+                BOTANICAL HEART
+              </p>
+            </FadeInUp>
+            <FadeInUp delay={0.2}>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#e6dfcc] leading-[0.95]">
+                NATURE&apos;S
+                <br />
+                GIFT.
+              </h2>
+            </FadeInUp>
+            <FadeInUp delay={0.3}>
+              <p className="font-['Oswald'] text-xl sm:text-2xl text-[#c69f69] tracking-wider uppercase leading-snug">
+                Meadowsweet at our core.
+              </p>
+              <p className="font-['Inter'] text-base sm:text-lg text-[#e6dfcc]/85 leading-relaxed mt-3">
+                Pure. Delicate. Essential. Introduced during primary fermentation, wild Meadowsweet anchors every expression with subtle floral balance and depth.
+              </p>
+            </FadeInUp>
+            <FadeInUp delay={0.4}>
+              <div className="pt-2">
+                <Link
+                  to="/craft"
+                  className="min-h-[48px] inline-flex items-center gap-3 px-6 py-3 rounded-xl border-2 border-[#c69f69] text-[#e6dfcc] font-['Oswald'] text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-[#c69f69] hover:text-[#1c1a17] transition-colors"
+                >
+                  <span>Our Ingredients</span>
+                  <span className="text-xl">&rarr;</span>
+                </Link>
+              </div>
+            </FadeInUp>
+          </div>
         </div>
       </section>
 
       {/* 4. The Five Expressions Section */}
-      <section className="relative min-h-screen w-full flex flex-col md:flex-row items-center bg-[#d8cfaa] overflow-hidden py-12 md:py-0">
-        {/* 60% Width Image Container */}
-        <div className="w-full md:w-[60%] h-full min-h-[60vh] flex flex-col items-center justify-center p-8 relative">
-           <img 
-             src={`${import.meta.env.BASE_URL}assets/home_expressions.png`} 
-             alt="The Founder" 
-             className="max-h-[70vh] w-auto object-contain drop-shadow-2xl mb-6" 
-           />
-        </div>
-        
-        {/* 40% Width Text Content Container */}
-        <div className="w-full md:w-[40%] p-10 md:p-20 flex flex-col justify-center">
-           <FadeInUp delay={0.1}>
-             <h2 className="text-5xl md:text-7xl font-bold text-[#1c1a17] mb-8 leading-none">THE FIVE<br/>EXPRESSIONS</h2>
-           </FadeInUp>
-           <FadeInUp delay={0.3}>
-             <p className="font-['Inter'] text-xl text-[#1c1a17] mb-8 max-w-2xl leading-relaxed">
-               Built upon one foundation of honey, water, yeast, and Meadowsweet, the Five Expressions reveal five distinct paths through the same tradition.
-             </p>
-           </FadeInUp>
-           <FadeInUp delay={0.5}>
-             <ul className="font-['Inter'] text-xl md:text-2xl text-[#1c1a17] mb-12 space-y-4">
-               <li><Link to="/profile/oak-n-orange" className="hover:text-[#c69f69] transition-colors"><strong className="text-[#c69f69]">Oak-N-Orange</strong> welcomes.</Link></li>
-               <li><Link to="/profile/odrerir" className="hover:text-[#c69f69] transition-colors"><strong className="text-[#c69f69]">Óðrerir</strong> inspires.</Link></li>
-               <li><Link to="/profile/herbal" className="hover:text-[#c69f69] transition-colors"><strong className="text-[#c69f69]">Herbal</strong> restores.</Link></li>
-               <li><Link to="/profile/apple-spiced" className="hover:text-[#c69f69] transition-colors"><strong className="text-[#c69f69]">Apple-Spiced</strong> illuminates.</Link></li>
-               <li><Link to="/profile/holiday-spiced" className="hover:text-[#c69f69] transition-colors"><strong className="text-[#c69f69]">Holiday-Spiced</strong> reflects.</Link></li>
-             </ul>
-           </FadeInUp>
-           <FadeInUp delay={0.7}>
-             <p className="font-['Inter'] text-lg md:text-xl text-[#1c1a17] mb-8 font-bold uppercase tracking-widest">
-               Together they form the<br/>Mead Hall Collection.
-             </p>
-             <Link to="/profiles" className="text-[#1c1a17] text-xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors flex items-center gap-4">
-               Explore the Collection <span className="text-3xl">&rarr;</span>
-             </Link>
-           </FadeInUp>
+      <section className="relative w-full bg-[#d8cfaa] text-[#1c1a17] border-b-[6px] border-[#1c1a17] py-14 sm:py-20 lg:py-24 px-5 sm:px-10 md:px-14 lg:px-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
+          {/* Artwork */}
+          <div className="md:col-span-6 lg:col-span-5">
+            <FadeInUp delay={0.05}>
+              <div className="rounded-2xl overflow-hidden border-2 border-[#1c1a17]/20 shadow-2xl max-w-md mx-auto">
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/home_expressions.png`}
+                  alt="Woodcut portrait of the Founder of Old Northmen's Mead"
+                  className="w-full h-auto object-cover block"
+                />
+              </div>
+            </FadeInUp>
+          </div>
+
+          {/* Copy & Expression List */}
+          <div className="md:col-span-6 lg:col-span-7 flex flex-col justify-center space-y-5">
+            <FadeInUp delay={0.1}>
+              <p className="font-['Oswald'] text-[#8c6735] tracking-[0.25em] font-bold text-xs sm:text-sm uppercase">
+                THE MEAD HALL COLLECTION
+              </p>
+            </FadeInUp>
+            <FadeInUp delay={0.15}>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1c1a17] leading-[0.95]">
+                THE FIVE
+                <br />
+                EXPRESSIONS
+              </h2>
+            </FadeInUp>
+            <FadeInUp delay={0.2}>
+              <p className="font-['Inter'] text-base sm:text-lg text-[#2c2a27] leading-relaxed max-w-xl">
+                Built upon one foundation of honey, water, yeast, and Meadowsweet, the Five Expressions reveal five distinct paths through the same tradition.
+              </p>
+            </FadeInUp>
+            <FadeInUp delay={0.3}>
+              <ul className="divide-y divide-[#1c1a17]/15 border-y border-[#1c1a17]/15 font-['Inter'] text-base sm:text-lg">
+                {[
+                  { to: '/profile/oak-n-orange', name: 'Oak-N-Orange', verb: 'welcomes.' },
+                  { to: '/profile/odrerir', name: 'Óðrerir', verb: 'inspires.' },
+                  { to: '/profile/herbal', name: 'Herbal', verb: 'restores.' },
+                  { to: '/profile/apple-spiced', name: 'Apple-Spiced', verb: 'illuminates.' },
+                  { to: '/profile/holiday-spiced', name: 'Holiday-Spiced', verb: 'reflects.' },
+                ].map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="min-h-[44px] py-2.5 flex items-center justify-between gap-4 group hover:pl-1.5 transition-all"
+                    >
+                      <span>
+                        <strong className="font-['Oswald'] uppercase tracking-wider text-[#8c6735] group-hover:text-[#1c1a17] transition-colors mr-2">
+                          {item.name}
+                        </strong>
+                        <span className="text-[#2c2a27]">{item.verb}</span>
+                      </span>
+                      <span className="text-[#8c6735] group-hover:translate-x-1 transition-transform">
+                        &rarr;
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </FadeInUp>
+            <FadeInUp delay={0.4}>
+              <div className="pt-2">
+                <Link
+                  to="/profiles"
+                  className="min-h-[48px] inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1c1a17] text-[#e6dfcc] font-['Oswald'] text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-[#8c6735] transition-colors shadow-lg"
+                >
+                  <span>Explore the Collection</span>
+                  <span className="text-xl">&rarr;</span>
+                </Link>
+              </div>
+            </FadeInUp>
+          </div>
         </div>
       </section>
 
-      {/* 5. Shared Section */}
-      <section id="fellowship" className="relative min-h-screen w-full flex flex-col md:flex-row items-center bg-[#1c1a17] overflow-hidden border-t-8 border-[#c69f69]/20 py-12 md:py-0">
-        {/* 40% Width Text Container */}
-        <div className="w-full md:w-[40%] p-10 md:p-20 flex flex-col justify-center">
-           <FadeInUp delay={0.1}>
-             <h2 className="text-5xl md:text-7xl font-bold text-[#e6dfcc] mb-12 leading-none">MEAD IS MEANT<br/>TO BE SHARED.</h2>
-           </FadeInUp>
-           <FadeInUp delay={0.3}>
-             <p className="font-['Inter'] text-xl md:text-3xl text-[#c69f69] font-semibold leading-relaxed uppercase mb-16">
-               Between friends.<br/>Between family.<br/>Between allies.<br/>In fellowship.
-             </p>
-           </FadeInUp>
-           <FadeInUp delay={0.5}>
-             <Link to="/announcements" className="inline-flex items-center gap-4 text-[#e6dfcc] text-xl md:text-2xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors">
-               Join us at the Hall <span className="text-4xl">&rarr;</span>
-             </Link>
-           </FadeInUp>
-        </div>
-        
-        {/* 60% Width Image Container */}
-        <div className="w-full md:w-[60%] h-full min-h-[60vh] flex flex-col items-center justify-center p-8 relative">
-           <img 
-             src={`${import.meta.env.BASE_URL}assets/home_shared.png`} 
-             alt="Fellowship" 
-             className="max-h-[70vh] w-auto object-contain drop-shadow-2xl mb-6" 
-           />
+      {/* 5. Fellowship Section */}
+      <section
+        id="fellowship"
+        className="scroll-mt-8 relative w-full bg-[#1c1a17] text-[#e6dfcc] border-b border-[#c69f69]/20 py-14 sm:py-20 lg:py-24 px-5 sm:px-10 md:px-14 lg:px-20"
+      >
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
+          {/* Artwork (Right on desktop, Top on mobile) */}
+          <div className="md:col-span-7 md:order-2">
+            <FadeInUp delay={0.05}>
+              <div className="rounded-2xl overflow-hidden border border-[#c69f69]/30 shadow-2xl bg-[#161412]">
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/home_shared.jpg`}
+                  alt="Woodcut illustration of companions toasting mead around a candlelit feast table in the Mead Hall"
+                  className="w-full h-auto object-cover block"
+                />
+              </div>
+            </FadeInUp>
+          </div>
+
+          {/* Copy (Left on desktop, Below artwork on mobile) */}
+          <div className="md:col-span-5 md:order-1 flex flex-col justify-center space-y-5">
+            <FadeInUp delay={0.1}>
+              <p className="font-['Oswald'] text-[#c69f69] tracking-[0.25em] font-bold text-xs sm:text-sm uppercase">
+                FELLOWSHIP
+              </p>
+            </FadeInUp>
+            <FadeInUp delay={0.2}>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#e6dfcc] leading-[0.95]">
+                MEAD IS MEANT
+                <br />
+                TO BE SHARED.
+              </h2>
+            </FadeInUp>
+            <FadeInUp delay={0.3}>
+              <p className="font-['Oswald'] text-lg sm:text-2xl text-[#c69f69] tracking-wider uppercase leading-relaxed">
+                Between friends.
+                <br />
+                Between family.
+                <br />
+                Between allies.
+                <br />
+                In fellowship.
+              </p>
+            </FadeInUp>
+            <FadeInUp delay={0.4}>
+              <div className="pt-2">
+                <Link
+                  to="/announcements"
+                  className="min-h-[48px] inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#c69f69] text-[#1c1a17] font-['Oswald'] text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-[#e6dfcc] transition-colors shadow-lg"
+                >
+                  <span>Join Us at the Hall</span>
+                  <span className="text-xl">&rarr;</span>
+                </Link>
+              </div>
+            </FadeInUp>
+          </div>
         </div>
       </section>
 
-      {/* 6. Credo Section */}
-      <section id="credo" className="relative min-h-[80vh] w-full flex flex-col md:flex-row items-center bg-[#e6dfcc] overflow-hidden py-12 md:py-0">
-        {/* 40% Width Text Container */}
-        <div className="w-full md:w-[40%] p-10 md:p-20 flex flex-col justify-center text-left">
-           <FadeInUp delay={0.1}>
-             <h4 className="text-[#c69f69] tracking-widest font-semibold mb-6 text-xl">THE FOUNDER'S CREDO</h4>
-           </FadeInUp>
-           <FadeInUp delay={0.3}>
-             <h2 className="text-4xl md:text-6xl font-bold text-[#1c1a17] mb-12 leading-tight">WE DO NOT SEEK GLORY.<br/>WE SEEK MEANING.</h2>
-           </FadeInUp>
-           <FadeInUp delay={0.5}>
-             <p className="font-['Inter'] text-lg md:text-xl leading-relaxed uppercase text-[#c69f69] mb-12 font-semibold">
-               The bond of Old Northmen's Mead.<br/>The hidden thread within.<br/>Strength behind the word.<br/>Honor in the harmony.
-             </p>
-           </FadeInUp>
-           <FadeInUp delay={0.7}>
-             <Link to="#" className="inline-flex items-center gap-4 text-[#1c1a17] text-xl font-bold tracking-widest uppercase hover:text-[#c69f69] transition-colors border-2 border-[#1c1a17] px-8 py-4">
-               Read the Credo <span>&rarr;</span>
-             </Link>
-           </FadeInUp>
-        </div>
+      {/* 6. Founder's Credo Section */}
+      <section
+        id="credo"
+        className="scroll-mt-8 relative w-full bg-[#e6dfcc] text-[#1c1a17] py-14 sm:py-20 lg:py-24 px-5 sm:px-10 md:px-14 lg:px-20"
+      >
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
+          {/* Artwork (Right on desktop, Top on mobile) */}
+          <div className="md:col-span-6 md:order-2">
+            <FadeInUp delay={0.05}>
+              <div className="rounded-2xl overflow-hidden border-2 border-[#1c1a17]/15 shadow-2xl">
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/home_credo.jpg`}
+                  alt="Woodcut illustration of a hand-carved oak timber pillar with Norse knotwork and compass rune"
+                  className="w-full h-auto object-cover block"
+                />
+              </div>
+            </FadeInUp>
+          </div>
 
-        {/* 60% Width Image Container */}
-        <div className="w-full md:w-[60%] h-full min-h-[60vh] flex flex-col items-center justify-center p-8 relative">
-           <img 
-             src={`${import.meta.env.BASE_URL}assets/home_credo.png`} 
-             alt="Credo Texture" 
-             className="max-h-[70vh] w-auto object-contain drop-shadow-2xl mb-6" 
-           />
+          {/* Copy & Four Pillars */}
+          <div className="md:col-span-6 md:order-1 flex flex-col justify-center space-y-6">
+            <FadeInUp delay={0.1}>
+              <p className="font-['Oswald'] text-[#8c6735] tracking-[0.25em] font-bold text-xs sm:text-sm uppercase">
+                THE FOUNDER&apos;S CREDO
+              </p>
+              <h2 className="text-4xl sm:text-5xl font-bold text-[#1c1a17] leading-[1.02] mt-2">
+                WE DO NOT SEEK GLORY.
+                <br />
+                WE SEEK MEANING.
+              </h2>
+            </FadeInUp>
+
+            <FadeInUp delay={0.2}>
+              <p className="font-['Inter'] text-base sm:text-lg leading-relaxed text-[#2c2a27]">
+                The bond of Old Northmen&apos;s Mead is the hidden thread within — strength behind the word, and honor in the harmony.
+              </p>
+            </FadeInUp>
+
+            <FadeInUp delay={0.3}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {credoPillars.map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="bg-[#d8cfaa] border border-[#1c1a17]/15 rounded-xl p-4"
+                  >
+                    <p className="font-['Oswald'] text-sm font-bold tracking-wider uppercase text-[#8c6735]">
+                      {pillar.title}
+                    </p>
+                    <p className="font-['Inter'] text-sm text-[#2c2a27] mt-1 leading-snug">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </FadeInUp>
+
+            <FadeInUp delay={0.4}>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Link
+                  to="/craft"
+                  className="min-h-[48px] inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#1c1a17] text-[#e6dfcc] font-['Oswald'] text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-[#8c6735] transition-colors"
+                >
+                  <span>Read Our Craft Story</span>
+                  <span className="text-lg">&rarr;</span>
+                </Link>
+                <Link
+                  to="/announcements"
+                  className="min-h-[48px] inline-flex items-center gap-2 px-5 py-3 rounded-xl border-2 border-[#1c1a17] text-[#1c1a17] font-['Oswald'] text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-[#1c1a17] hover:text-[#e6dfcc] transition-colors"
+                >
+                  <span>Upcoming Events</span>
+                </Link>
+              </div>
+            </FadeInUp>
+          </div>
         </div>
       </section>
-
     </div>
   );
 };

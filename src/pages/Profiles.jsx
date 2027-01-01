@@ -25,7 +25,7 @@ const Profiles = () => {
   return (
     <div className="flex flex-col w-full min-h-screen bg-[#1c1a17]">
       {/* 1. Compact Mobile-First Hero */}
-      <section className="relative w-full bg-[#1c1a17] pt-24 pb-10 px-5 sm:px-10 md:px-16 lg:px-24 border-b border-[#c69f69]/20">
+      <section className="relative w-full bg-[#1c1a17] pt-20 lg:pt-14 pb-10 px-5 sm:px-10 md:px-16 lg:px-20 border-b border-[#c69f69]/20">
         <div className="max-w-6xl mx-auto">
           <FadeInUp delay={0.05}>
             <p className="text-[#c69f69] tracking-[0.25em] text-xs sm:text-sm font-['Oswald'] font-semibold uppercase mb-3 flex items-center gap-3">
@@ -90,7 +90,7 @@ const Profiles = () => {
                       <img
                         src={mead.bottleImg}
                         alt={mead.title}
-                        className="h-64 sm:h-72 md:h-80 w-auto object-contain drop-shadow-[0_18px_35px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-105"
+                        className="h-64 sm:h-72 md:h-80 w-auto object-contain rounded-xl border border-[#c69f69]/30 drop-shadow-[0_18px_35px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-105"
                       />
                     </Link>
                   </div>
@@ -115,7 +115,7 @@ const Profiles = () => {
                       </p>
 
                       {/* Key Specs Row */}
-                      <div className="grid grid-cols-3 gap-2.5 sm:gap-3 mt-5 font-['Oswald']">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-5 font-['Oswald']">
                         <div className="bg-[#1c1a17] border border-[#c69f69]/25 rounded-xl p-3 text-center">
                           <p className="text-[11px] text-[#c69f69] uppercase tracking-wider">ABV</p>
                           <p className="text-lg sm:text-xl text-[#e6dfcc] font-bold mt-0.5">{mead.abv}</p>
@@ -126,7 +126,7 @@ const Profiles = () => {
                             {mead.sweetness}
                           </p>
                         </div>
-                        <div className="bg-[#1c1a17] border border-[#c69f69]/25 rounded-xl p-3 text-center">
+                        <div className="col-span-2 sm:col-span-1 bg-[#1c1a17] border border-[#c69f69]/25 rounded-xl p-3 text-center">
                           <p className="text-[11px] text-[#c69f69] uppercase tracking-wider">Cask</p>
                           <p className="text-xs sm:text-sm text-[#e6dfcc] font-bold mt-1 leading-tight">
                             {mead.barrel}

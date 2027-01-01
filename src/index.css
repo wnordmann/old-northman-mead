@@ -3,20 +3,36 @@
 @theme {
   --color-brand-bg: #1c1a17; /* Dark charcoal/brown */
   --color-brand-gold: #c69f69; /* Gold accents */
-  --color-brand-cream: #e6dfcc; /* Off-white background for cards */
-  --color-brand-cream-dark: #d8cfaa; /* Darker off-white */
+  --color-brand-bronze: #8c6735; /* High-contrast accent on parchment */
+  --color-brand-cream: #e6dfcc; /* Off-white parchment */
+  --color-brand-cream-dark: #d8cfaa; /* Aged parchment */
   --color-brand-dark-text: #2c2a27;
   --font-heading: 'Oswald', 'Cinzel', serif;
   --font-body: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--color-brand-bg);
   color: var(--color-brand-cream);
   font-family: var(--font-body);
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   text-transform: uppercase;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

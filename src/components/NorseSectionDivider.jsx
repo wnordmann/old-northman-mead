@@ -4,10 +4,10 @@
  */
 const NorseSectionDivider = () => {
   return (
-    <div className="relative w-full overflow-hidden leading-none z-20 pointer-events-none -mt-16 md:-mt-24">
+    <div className="relative w-full overflow-hidden leading-none z-20 pointer-events-none -mt-20 md:-mt-24">
       {/* SVG Organic Wave Curve matching #e6dfcc bottom section color */}
       <svg
-        className="relative block w-full h-20 md:h-32 text-[#e6dfcc]"
+        className="relative block w-full h-28 md:h-36 text-[#e6dfcc]"
         viewBox="0 0 1200 120"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -25,7 +25,7 @@ const NorseSectionDivider = () => {
       </svg>
 
       {/* Floating Centered Metallic Norse Medallion Seal */}
-      <div className="absolute left-1/2 bottom-4 transform -translate-x-1/2 pointer-events-auto flex flex-col items-center">
+      <div className="absolute left-1/2 bottom-2.5 md:bottom-4 transform -translate-x-1/2 pointer-events-auto flex flex-col items-center">
         <div className="relative group cursor-pointer">
           {/* Glowing Aura Ring */}
           <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-[#c69f69] via-[#e6dfcc] to-[#c69f69] opacity-75 blur-md group-hover:opacity-100 transition duration-500 animate-pulse"></div>

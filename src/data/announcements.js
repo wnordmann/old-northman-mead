@@ -32,7 +32,7 @@ export const announcements = [
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=1432+Washington+Avenue,+St.+Louis,+Missouri',
     summary:
       "Join us for the inaugural gathering at Old Northmen's Meadery as we open our doors on Washington Avenue in St. Louis.",
-    flyerImg: 'assets/announcements/first-gathering-flyer.png',
+    flyerImg: 'assets/announcements/opening-2.png',
     flyerAlt:
       "Old Northmen's Meadery — The First Gathering, Save the Date: Saturday, January 30, 2027. Doors open 1:00 PM, The First Toast 3:00 PM. 1432 Washington Avenue, St. Louis, Missouri.",
     featuredExpressions: [

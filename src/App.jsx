@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -7,19 +7,39 @@ import Profiles from './pages/Profiles';
 import Profile from './pages/Profile';
 import Announcements from './pages/Announcements';
 import AnnouncementDetail from './pages/AnnouncementDetail';
-import { lazy, Suspense } from 'react';
 
 // Hidden image review page: dev-only, not linked anywhere. Lazy-loaded so it
 // (and the images it globs) are excluded from production builds.
 const Review = import.meta.env.DEV ? lazy(() => import('./pages/Review')) : null;
 
-// Helper component that automatically resets window scroll position on route changes
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
+// Handles scroll-to-top on route changes and smooth hash-anchor scrolling
+// (e.g. `/#fellowship` and `/#credo`) under HashRouter.
+const ScrollManager = () => {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      const targetId = hash.replace(/^#/, '');
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return true;
+        }
+        return false;
+      };
+
+      if (!scrollToTarget()) {
+        const frame = requestAnimationFrame(() => {
+          scrollToTarget();
+        });
+        return () => cancelAnimationFrame(frame);
+      }
+      return;
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname, hash]);
 
   return null;
 };
@@ -27,7 +47,7 @@ const ScrollToTop = () => {
 function App() {
   return (
     <Router>
-      <ScrollToTop />
+      <ScrollManager />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -39,7 +59,14 @@ function App() {
           <Route path="/announcements/past" element={<Announcements view="past" />} />
           <Route path="/announcements/:id" element={<AnnouncementDetail />} />
           {Review && (
-            <Route path="/review" element={<Suspense fallback={null}><Review /></Suspense>} />
+            <Route
+              path="/review"
+              element={
+                <Suspense fallback={null}>
+                  <Review />
+                </Suspense>
+              }
+            />
           )}
         </Routes>
       </Layout>
